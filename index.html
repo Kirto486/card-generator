@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人介绍卡片生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="editor-panel">
+            <h1>个人介绍卡片生成器</h1>
+
+            <div class="form-section">
+                <h2>基本信息</h2>
+                <div class="form-group">
+                    <label for="name">姓名 *</label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+
+                <div class="form-group">
+                    <label for="title">职位/头衔 *</label>
+                    <input type="text" id="title" placeholder="例如: 高级产品经理">
+                </div>
+
+                <div class="form-group">
+                    <label for="company">公司</label>
+                    <input type="text" id="company" placeholder="请输入公司名称">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">个人简介 *</label>
+                    <textarea id="bio" rows="4" placeholder="请输入个人简介,介绍您的专业背景和特长"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">电话</label>
+                    <input type="tel" id="phone" placeholder="+86 138 0000 0000">
+                </div>
+            </div>
+
+            <div class="template-section">
+                <h2>选择模板</h2>
+                <div class="template-buttons">
+                    <button class="template-btn active" data-template="template1">模板 1</button>
+                    <button class="template-btn" data-template="template2">模板 2</button>
+                    <button class="template-btn" data-template="template3">模板 3</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="saveBtn">
+                    <span class="icon">💾</span> 保存信息
+                </button>
+                <button class="btn btn-primary" id="downloadBtn">
+                    <span class="icon">⬇️</span> 下载卡片 (PNG)
+                </button>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <h2>实时预览</h2>
+            <div class="card-wrapper" id="cardWrapper">
+                <div id="cardPreview" class="card-preview template1">
+                    <div class="card-background"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h1 class="card-name" id="displayName">您的姓名</h1>
+                            <p class="card-title" id="displayTitle">您的职位</p>
+                            <p class="card-company" id="displayCompany">公司名称</p>
+                        </div>
+
+                        <div class="card-body">
+                            <p class="card-bio" id="displayBio">这里是个人简介,展示您的专业背景和特长...</p>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="contact-item" id="displayEmailItem">
+                                <span class="contact-icon">📧</span>
+                                <span class="contact-text" id="displayEmail">your.email@example.com</span>
+                            </div>
+                            <div class="contact-item" id="displayPhoneItem">
+                                <span class="contact-icon">📱</span>
+                                <span class="contact-text" id="displayPhone">+86 138 0000 0000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-info">
+                <p>💡 提示: 修改左侧信息,卡片会实时更新</p>
+                <p>📐 尺寸: 1920 x 1080 像素</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
